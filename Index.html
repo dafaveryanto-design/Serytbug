@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serytbug</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:url('https://images.unsplash.com/photo-1518709268805-4e9042af2176') center/cover;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:rgba(0,0,0,0.8);
+    padding:25px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    color:white;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#2196F3;
+    color:white;
+    font-weight:bold;
+}
+
+#home{
+    display:none;
+}
+
+#msg{
+    margin-top:10px;
+    color:red;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="login">
+    <h2>Serytbug Login</h2>
+    <input type="password" id="pin" placeholder="Masukkan PIN">
+    <br>
+    <button onclick="login()">Login</button>
+    <div id="msg"></div>
+</div>
+
+<div class="box" id="home">
+    <h2>Selamat Datang</h2>
+    <p>Login berhasil.</p>
+    <button onclick="startApp()">START</button>
+</div>
+
+<script>
+const PIN = "1234";
+
+function login(){
+    let pin = document.getElementById("pin").value;
+
+    if(pin === PIN){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("home").style.display = "block";
+    }else{
+        document.getElementById("msg").innerHTML = "salah bodo";
+    }
+}
+
+function startApp(){
+    alert("START berhasil ditekan!");
+}
+</script>
+
+</body>
+</html>
